@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎮 Mis Juegos · maximolpz</title>
+  <style>
+    :root {
+      --bg: #0f0f1a;
+      --card: #1a1a2e;
+      --text: #f0f0f5;
+      --muted: #a0a0b8;
+      --accent1: #ff6b6b;
+      --accent2: #4ecdc4;
+      --accent3: #ffe66d;
+      --accent4: #a78bfa;
+      --accent5: #fb7185;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Fondo animado con gradientes */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 107, 107, 0.15), transparent 40%),
+        radial-gradient(circle at 80% 30%, rgba(78, 205, 196, 0.15), transparent 40%),
+        radial-gradient(circle at 50% 80%, rgba(167, 139, 250, 0.15), transparent 40%);
+      z-index: -1;
+      animation: float 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes float {
+      0% { transform: scale(1) translate(0, 0); }
+      100% { transform: scale(1.1) translate(-20px, -20px); }
+    }
+
+    header {
+      text-align: center;
+      padding: 3rem 1rem 2rem;
+    }
+
+    header h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent4), var(--accent5));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      background-size: 300% 100%;
+      animation: gradientShift 6s ease infinite;
+      letter-spacing: -1px;
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    header p {
+      color: var(--muted);
+      margin-top: 0.75rem;
+      font-size: 1.1rem;
+    }
+
+    /* Barra de búsqueda */
+    .search-wrap {
+      max-width: 500px;
+      margin: 0 auto 2.5rem;
+      padding: 0 1rem;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      padding: 0.85rem 1.2rem;
+      border-radius: 50px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .search-wrap input:focus {
+      border-color: var(--accent2);
+      box-shadow: 0 0 0 3px rgba(78, 205, 196, 0.2);
+    }
+
+    .search-wrap input::placeholder {
+      color: var(--muted);
+    }
+
+    /* Grid de juegos */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem 4rem;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s;
+      animation: fadeIn 0.6s ease backwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Línea de color superior por tarjeta */
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--c1), var(--c2));
+      opacity: 0.9;
+    }
+
+    .card:nth-child(5n+1) { --c1: var(--accent1); --c2: var(--accent3); }
+    .card:nth-child(5n+2) { --c1: var(--accent2); --c2: var(--accent4); }
+    .card:nth-child(5n+3) { --c1: var(--accent4); --c2: var(--accent5); }
+    .card:nth-child(5n+4) { --c1: var(--accent3); --c2: var(--accent1); }
+    .card:nth-child(5n+5) { --c1: var(--accent5); --c2: var(--accent2); }
+
+    .logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      background: linear-gradient(135deg, var(--c1), var(--c2));
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      flex-shrink: 0;
+    }
+
+    .card h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.5;
+      flex-grow: 1;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.75rem 1.25rem;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--c1), var(--c2));
+      color: #0f0f1a;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: filter 0.2s, transform 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      filter: brightness(1.15);
+      transform: scale(1.03);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Mensaje vacío */
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 3rem 1rem;
+      grid-column: 1 / -1;
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem 3rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--accent2);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🎮 Mis Juegos</h1>
+    <p>Explora todos mis juegos publicados en GitHub Pages</p>
+  </header>
+
+  <div class="search-wrap">
+    <input type="text" id="search" placeholder="🔍 Buscar juego..." aria-label="Buscar">
+  </div>
+
+  <main class="grid" id="grid">
+    <div class="empty" id="empty">No se encontraron resultados 😢</div>
+  </main>
+
+  <footer>
+    Hecho con 💜 por <a href="https://github.com/maximolpz" target="_blank" rel="noopener">maximolpz</a> · Publicado en <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a>
+  </footer>
+
+  <script>
+    // ============================================
+    // JUEGOS DE maximolpz
+    // ============================================
+    const apps = [
+      {
+        name: "Escuadrón Cóndor",
+        desc: "Juego de aviones con disparo automático, bombas y formaciones. Controles: WASD/flechas, B/X bomba, C/Z formación.",
+        logo: "✈️",
+        url: "https://maximolpz.github.io/AirplaneofVengeance/"
+      },
+      {
+        name: "Noche De Mosquitos",
+        desc: "Juego con música chiptune incluida. Sobrevive a la noche mientras esquivas y combates mosquitos.",
+        logo: "🦟",
+        url: "https://maximolpz.github.io/NocheDeMosquitos/"
+      },
+      {
+        name: "Tower Control 3D",
+        desc: "Juego 3D de control de torres. Defiende tu base y gestiona tus recursos.",
+        logo: "🏰",
+        url: "https://maximolpz.github.io/TowerControl3D/"
+      },
+      {
+        name: "Aqua Pop",
+        desc: "Juego de burbujas estilo Puzzle Bobble. Dispara, combina colores y limpia el tablero.",
+        logo: "🫧",
+        url: "https://maximolpz.github.io/AquaPop/"
+      },
+      {
+        name: "Temple Frog",
+        desc: "Juego tipo Zuma: guía la rana y elimina las bolas antes de que lleguen al final.",
+        logo: "🐸",
+        url: "https://maximolpz.github.io/TempleFrog/"
+      },
+      {
+        name: "Mahjong Board vs IA",
+        desc: "Juego de Mahjong contra inteligencia artificial. Estrategia y concentración.",
+        logo: "🀄",
+        url: "https://maximolpz.github.io/MahjongBoard/"
+      },
+      {
+        name: "Teji2",
+        desc: "Juego de tejer con lana. Dificultad ajustable y UX mejorada, con logo 3D propio.",
+        logo: "🧶",
+        url: "https://maximolpz.github.io/Teji2/"
+      },
+      {
+        name: "PokerLike",
+        desc: "Juego web de póker y cartas por rondas, estilo roguelike. Sin instalación ni dependencias.",
+        logo: "🃏",
+        url: "https://maximolpz.github.io/Pokerlike/"
+      },
+      {
+        name: "Sweet Crush",
+        desc: "Juego de combinar dulces estilo Candy Crush. Incluye música y niveles adictivos.",
+        logo: "🍬",
+        url: "https://maximolpz.github.io/SweetCrush/"
+      }
+    ];
+
+    const grid = document.getElementById('grid');
+    const searchInput = document.getElementById('search');
+    const empty = document.getElementById('empty');
+
+    function render(filter = '') {
+      document.querySelectorAll('.card').forEach(c => c.remove());
+
+      const term = filter.trim().toLowerCase();
+      const filtered = apps.filter(app =>
+        app.name.toLowerCase().includes(term) ||
+        app.desc.toLowerCase().includes(term)
+      );
+
+      filtered.forEach((app, i) => {
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.style.animationDelay = `${i * 0.05}s`;
+        card.innerHTML = `
+          <div class="logo">${app.logo}</div>
+          <div>
+            <h2>${app.name}</h2>
+          </div>
+          <p>${app.desc}</p>
+          <a class="btn" href="${app.url}" target="_blank" rel="noopener">
+            ▶ Jugar
+          </a>
+        `;
+        grid.insertBefore(card, empty);
+      });
+
+      empty.style.display = filtered.length === 0 ? 'block' : 'none';
+    }
+
+    searchInput.addEventListener('input', e => render(e.target.value));
+
+    render();
+  </script>
+</body>
+</html>
