@@ -5,250 +5,117 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>🎮 Game Showroom · maximolpz</title>
   <style>
-    :root {
-      --bg: #0f0f1a;
-      --card: #1a1a2e;
-      --text: #f0f0f5;
-      --muted: #a0a0b8;
-      --accent1: #ff6b6b;
-      --accent2: #4ecdc4;
-      --accent3: #ffe66d;
-      --accent4: #a78bfa;
-      --accent5: #fb7185;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
+    :root { --bg:#0f0f1a; --card:#1a1a2e; --text:#f0f0f5; --muted:#a0a0b8; --accent1:#ff6b6b; --accent2:#4ecdc4; --accent3:#ffe66d; --accent4:#a78bfa; --accent5:#fb7185; }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Segoe UI', system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--text); min-height:100vh; overflow-x:hidden; }
 
     /* Fondo animado con gradientes */
     body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
+      content:''; position:fixed; inset:0; z-index:-1;
       background:
-        radial-gradient(circle at 20% 20%, rgba(255, 107, 107, 0.15), transparent 40%),
-        radial-gradient(circle at 80% 30%, rgba(78, 205, 196, 0.15), transparent 40%),
-        radial-gradient(circle at 50% 80%, rgba(167, 139, 250, 0.15), transparent 40%);
-      z-index: -1;
-      animation: float 20s ease-in-out infinite alternate;
+        radial-gradient(circle at 20% 20%, rgba(255,107,107,.15), transparent 40%),
+        radial-gradient(circle at 80% 30%, rgba(78,205,196,.15), transparent 40%),
+        radial-gradient(circle at 50% 80%, rgba(167,139,250,.15), transparent 40%);
+      animation:float 20s ease-in-out infinite alternate;
     }
+    @keyframes float { 0% { transform:scale(1) translate(0,0); } 100% { transform:scale(1.1) translate(-20px,-20px); } }
 
-    @keyframes float {
-      0% { transform: scale(1) translate(0, 0); }
-      100% { transform: scale(1.1) translate(-20px, -20px); }
-    }
-
-    header {
-      text-align: center;
-      padding: 3rem 1rem 2rem;
-    }
-
+    header { text-align:center; padding:3rem 1rem 2rem; }
     header h1 {
-      font-size: clamp(2rem, 5vw, 3.5rem);
-      font-weight: 800;
-      background: linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent4), var(--accent5));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      background-size: 300% 100%;
-      animation: gradientShift 6s ease infinite;
-      letter-spacing: -1px;
+      font-size:clamp(2rem,5vw,3.5rem); font-weight:800; letter-spacing:-1px;
+      background:linear-gradient(90deg, var(--accent1), var(--accent2), var(--accent4), var(--accent5));
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+      background-size:300% 100%; animation:gradientShift 6s ease infinite;
     }
+    @keyframes gradientShift { 0%,100% { background-position:0% 50%; } 50% { background-position:100% 50%; } }
+    header p { color:var(--muted); margin-top:.75rem; font-size:1.1rem; }
 
-    @keyframes gradientShift {
-      0%, 100% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-    }
-
-    header p {
-      color: var(--muted);
-      margin-top: 0.75rem;
-      font-size: 1.1rem;
-    }
+    /* Botón Guía */
+    #toggle { --c1:var(--accent2); --c2:var(--accent4); border-radius:50px; white-space:nowrap; }
 
     /* Barra de búsqueda */
-    .search-wrap {
-      max-width: 500px;
-      margin: 0 auto 2.5rem;
-      padding: 0 1rem;
-    }
-
+    .search-wrap { display:flex; justify-content:center; gap:.6rem; max-width:600px; margin:0 auto 2.5rem; padding:0 1rem; }
     .search-wrap input {
-      width: 100%;
-      padding: 0.85rem 1.2rem;
-      border-radius: 50px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text);
-      font-size: 1rem;
-      outline: none;
-      transition: border-color 0.3s, box-shadow 0.3s;
+      flex:1; min-width:0; padding:.85rem 1.2rem; border-radius:50px; border:1px solid rgba(255,255,255,.1);
+      background:rgba(255,255,255,.05); color:var(--text); font-size:1rem; outline:none;
+      transition:border-color .3s, box-shadow .3s;
     }
-
-    .search-wrap input:focus {
-      border-color: var(--accent2);
-      box-shadow: 0 0 0 3px rgba(78, 205, 196, 0.2);
-    }
-
-    .search-wrap input::placeholder {
-      color: var(--muted);
-    }
+    .search-wrap input:focus { border-color:var(--accent2); box-shadow:0 0 0 3px rgba(78,205,196,.2); }
+    .search-wrap input::placeholder { color:var(--muted); }
 
     /* Grid de juegos */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1.5rem;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 1.5rem 4rem;
-    }
-
+    .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px,1fr)); gap:1.5rem; max-width:1200px; margin:0 auto; padding:0 1.5rem 4rem; }
     .card {
-      background: var(--card);
-      border-radius: 20px;
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      position: relative;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s;
-      animation: fadeIn 0.6s ease backwards;
+      background:var(--card); border-radius:20px; padding:1.5rem; display:flex; flex-direction:column; gap:1rem;
+      position:relative; overflow:hidden; border:1px solid rgba(255,255,255,.06);
+      transition:transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .3s;
+      animation:fadeIn .6s ease backwards;
     }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-    }
-
-    /* Línea de color superior por tarjeta */
-    .card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, var(--c1), var(--c2));
-      opacity: 0.9;
-    }
-
-    .card:nth-child(5n+1) { --c1: var(--accent1); --c2: var(--accent3); }
-    .card:nth-child(5n+2) { --c1: var(--accent2); --c2: var(--accent4); }
-    .card:nth-child(5n+3) { --c1: var(--accent4); --c2: var(--accent5); }
-    .card:nth-child(5n+4) { --c1: var(--accent3); --c2: var(--accent1); }
-    .card:nth-child(5n+5) { --c1: var(--accent5); --c2: var(--accent2); }
-
+    @keyframes fadeIn { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+    .card:hover { transform:translateY(-6px); box-shadow:0 20px 40px rgba(0,0,0,.4); }
+    .card::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; background:linear-gradient(90deg, var(--c1), var(--c2)); opacity:.9; }
+    .card:nth-child(5n+1) { --c1:var(--accent1); --c2:var(--accent3); }
+    .card:nth-child(5n+2) { --c1:var(--accent2); --c2:var(--accent4); }
+    .card:nth-child(5n+3) { --c1:var(--accent4); --c2:var(--accent5); }
+    .card:nth-child(5n+4) { --c1:var(--accent3); --c2:var(--accent1); }
+    .card:nth-child(5n+5) { --c1:var(--accent5); --c2:var(--accent2); }
     .logo {
-      width: 64px;
-      height: 64px;
-      border-radius: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2rem;
-      background: linear-gradient(135deg, var(--c1), var(--c2));
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-      flex-shrink: 0;
+      width:64px; height:64px; border-radius:16px; display:flex; align-items:center; justify-content:center;
+      font-size:2rem; background:linear-gradient(135deg, var(--c1), var(--c2)); box-shadow:0 8px 20px rgba(0,0,0,.3); flex-shrink:0;
     }
-
-    .card h2 {
-      font-size: 1.25rem;
-      font-weight: 700;
-      margin-bottom: 0.25rem;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 0.92rem;
-      line-height: 1.5;
-      flex-grow: 1;
-    }
-
+    .card h2 { font-size:1.25rem; font-weight:700; margin-bottom:.25rem; }
+    .card p { color:var(--muted); font-size:.92rem; line-height:1.5; flex-grow:1; }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
-      padding: 0.75rem 1.25rem;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--c1), var(--c2));
-      color: #0f0f1a;
-      font-weight: 700;
-      text-decoration: none;
-      font-size: 0.95rem;
-      transition: filter 0.2s, transform 0.2s;
-      border: none;
-      cursor: pointer;
+      display:inline-flex; align-items:center; justify-content:center; gap:.4rem; padding:.75rem 1.25rem; border-radius:12px;
+      background:linear-gradient(135deg, var(--c1), var(--c2)); color:#0f0f1a; font-weight:700; text-decoration:none;
+      font-size:.95rem; transition:filter .2s, transform .2s; border:none; cursor:pointer;
     }
+    .btn:hover { filter:brightness(1.15); transform:scale(1.03); }
+    .btn:active { transform:scale(.98); }
+    .empty { text-align:center; color:var(--muted); padding:3rem 1rem; grid-column:1 / -1; display:none; }
+    footer { text-align:center; padding:2rem 1rem 3rem; color:var(--muted); font-size:.9rem; }
+    footer a { color:var(--accent2); text-decoration:none; }
+    footer a:hover { text-decoration:underline; }
 
-    .btn:hover {
-      filter: brightness(1.15);
-      transform: scale(1.03);
-    }
+    /* Guía: ilustraciones de un celular */
+    [hidden] { display:none !important; }
+    .phone { width:200px; height:330px; margin:0 auto; border:6px solid #33334d; border-radius:28px; background:var(--bg); overflow:hidden; position:relative; font-size:.75rem; }
+    .bar { display:flex; gap:6px; align-items:center; padding:10px 8px; background:#26263d; }
+    .url { flex:1; background:var(--bg); border-radius:20px; padding:4px 8px; white-space:nowrap; overflow:hidden; }
+    .dots { width:24px; height:24px; line-height:24px; text-align:center; font-size:1.1rem; border-radius:50%; }
+    .screen { text-align:center; padding-top:70px; font-size:3rem; }
+    .screen small { display:block; font-size:.8rem; }
+    .sheet { position:absolute; background:#2d2d47; border-radius:12px; padding:6px; box-shadow:0 8px 24px #000a; }
+    .menu { top:44px; right:6px; width:165px; }
+    .sheet div { padding:8px; }
+    .dialog { left:10px; right:10px; bottom:20px; }
+    .mark { outline:3px solid var(--accent3); outline-offset:-1px; border-radius:8px; }
+    .apps { display:grid; grid-template-columns:repeat(3,1fr); gap:18px 8px; padding:40px 12px; text-align:center; }
+    .apps i { display:block; width:40px; height:40px; margin:0 auto 4px; border-radius:12px; background:#33334d; font-style:normal; font-size:1.5rem; line-height:40px; }
+    .note { grid-column:1 / -1; text-align:center; color:var(--muted); line-height:1.6; }
 
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    /* Mensaje vacío */
-    .empty {
-      text-align: center;
-      color: var(--muted);
-      padding: 3rem 1rem;
-      grid-column: 1 / -1;
-      display: none;
-    }
-
-    footer {
-      text-align: center;
-      padding: 2rem 1rem 3rem;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    footer a {
-      color: var(--accent2);
-      text-decoration: none;
-    }
-
-    footer a:hover {
-      text-decoration: underline;
-    }
+    @media (prefers-reduced-motion: reduce) { *, *::before { animation:none !important; transition:none !important; } }
   </style>
 </head>
 <body>
 
   <header>
     <h1>🎮 Game Showroom</h1>
-    <p>Explora todos mis juegos publicados</p>
+    <p id="subtitle">Explora todos mis juegos publicados</p>
   </header>
 
   <div class="search-wrap">
-    <input type="text" id="search" placeholder="🔍 Buscar juego..." aria-label="Buscar">
+    <button type="button" class="btn" id="toggle">📲 Guía</button>
+      <input type="text" id="search" placeholder="🔍 Buscar juego..." aria-label="Buscar">
   </div>
 
-  <main class="grid" id="grid">
-    <div class="empty" id="empty">No se encontraron resultados 😢</div>
-  </main>
+  <div id="home">
+    <main class="grid" id="grid">
+      <div class="empty" id="empty">No se encontraron resultados 😢</div>
+    </main>
+  </div>
+
+  <section class="grid" id="guide" aria-label="Cómo instalar en Android" hidden></section>
 
   <footer>
     Hecho con 💜 por <a href="https://github.com/maximolpz" target="_blank" rel="noopener">maximolpz</a> · Publicado en <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a>
@@ -259,107 +126,29 @@
     // JUEGOS DE maximolpz
     // ============================================
     const apps = [
-      {
-        name: "Air plane of Vengeance",
-        desc: "dispara, destruye y vengate!.",
-        logo: "✈️",
-        url: "https://maximolpz.github.io/AirplaneofVengeance/"
-      },
-      {
-        name: "Noche De Mosquitos",
-        desc: "Juego con música chiptune incluida. Sobrevive a la noche mientras esquivas y combates mosquitos.",
-        logo: "🦟",
-        url: "https://maximolpz.github.io/NocheDeMosquitos/"
-      },
-      {
-        name: "Ultimo Expreso",
-        desc: "Defiende tu vagon, mejora a tus personajes y aniquila a esos zombies!.",
-        logo: "🧟",
-        url: "https://maximolpz.github.io/UltimoExpreso/"
-      },
-      {
-        name: "Aqua Pop",
-        desc: "Juego de burbujas estilo Puzzle Bobble. Dispara, combina colores y limpia el tablero.",
-        logo: "🫧",
-        url: "https://maximolpz.github.io/AquaPop/"
-      },
-      {
-        name: "Temple Frog",
-        desc: "Juego tipo Zuma: guía la rana y elimina las bolas antes de que lleguen al final.",
-        logo: "🐸",
-        url: "https://maximolpz.github.io/TempleFrog/"
-      },
-      {
-        name: "Mahjong Board vs IA",
-        desc: "Juego de Mahjong contra inteligencia artificial. Estrategia y concentración.",
-        logo: "🀄",
-        url: "https://maximolpz.github.io/MahjongBoard/"
-      },
-      {
-        name: "Teji2",
-        desc: "Juego de tejer con lana. Dificultad ajustable y UX mejorada, con logo 3D propio.",
-        logo: "🧶",
-        url: "https://maximolpz.github.io/Teji2/"
-      },
-      {
-        name: "PokerLike",
-        desc: "Juego web de póker y cartas por rondas, estilo roguelike. Sin instalación ni dependencias.",
-        logo: "🃏",
-        url: "https://maximolpz.github.io/Pokerlike/"
-      },
-      {
-        name: "Sweet Crush",
-        desc: "Juego de combinar dulces estilo Candy Crush. Incluye música y niveles adictivos.",
-        logo: "🍬",
-        url: "https://maximolpz.github.io/SweetCrush/"
-      },
-      {
-        name: "Galatine Pop!",
-        desc: "Dejás caer gelatinas cutes, cuando dos iguales se tocan, se fusionan en uno más grande y te dan puntos. Pierdes si rebalsan el borde.",
-        logo: "👝",
-        url: "https://maximolpz.github.io/GalatinePop/"
-      },
-      {
-        name: "Neon Dash",
-        desc: "Atravesá, encadená y encerrá.",
-        logo: "☄️",
-        url: "https://maximolpz.github.io/NeonDash/"
-      },
-       {
-        name: "UFO Invaders",
-        desc: "No eres un humano que intenta sobrevivir a la invasión. Tu eres el invasor!!!",
-        logo: "👽",
-        url: "https://maximolpz.github.io/ufoInvaders/"
-      },
-       {
-        name: "Pixel Rock 80s",
-        desc: "30 Hit del Rock de los 80s pero ahora con graficos PixelArt Rock and roll nene!",
-        logo: "🤘",
-        url: "https://maximolpz.github.io/PixelRock80/"
-      },
-      {
-        name: "Puerto Bruma",
-        desc: "Tu hermana desapareció hace un año y hoy llegó su postal. Forma palabras para descubrir la verdad.",
-        logo: "📩",
-        url: "https://maximolpz.github.io/PuertoBruma/"
-      },
-      {
-        name: "Stack Blocks",
-        desc: "Apilá tan alto como puedas.",
-        logo: "🧱",
-        url: "https://maximolpz.github.io/StackBlocks/"
-      }
+      { name: "Air plane of Vengeance", desc: "dispara, destruye y vengate!.", logo: "✈️", url: "https://maximolpz.github.io/AirplaneofVengeance/" },
+      { name: "Noche De Mosquitos", desc: "Juego con música chiptune incluida. Sobrevive a la noche mientras esquivas y combates mosquitos.", logo: "🦟", url: "https://maximolpz.github.io/NocheDeMosquitos/" },
+      { name: "Ultimo Expreso", desc: "Defiende tu vagon, mejora a tus personajes y aniquila a esos zombies!.", logo: "🧟", url: "https://maximolpz.github.io/UltimoExpreso/" },
+      { name: "Aqua Pop", desc: "Juego de burbujas estilo Puzzle Bobble. Dispara, combina colores y limpia el tablero.", logo: "🫧", url: "https://maximolpz.github.io/AquaPop/" },
+      { name: "Temple Frog", desc: "Juego tipo Zuma: guía la rana y elimina las bolas antes de que lleguen al final.", logo: "🐸", url: "https://maximolpz.github.io/TempleFrog/" },
+      { name: "Mahjong Board vs IA", desc: "Juego de Mahjong contra inteligencia artificial. Estrategia y concentración.", logo: "🀄", url: "https://maximolpz.github.io/MahjongBoard/" },
+      { name: "Teji2", desc: "Juego de tejer con lana. Dificultad ajustable y UX mejorada, con logo 3D propio.", logo: "🧶", url: "https://maximolpz.github.io/Teji2/" },
+      { name: "PokerLike", desc: "Juego web de póker y cartas por rondas, estilo roguelike. Sin instalación ni dependencias.", logo: "🃏", url: "https://maximolpz.github.io/Pokerlike/" },
+      { name: "Sweet Crush", desc: "Juego de combinar dulces estilo Candy Crush. Incluye música y niveles adictivos.", logo: "🍬", url: "https://maximolpz.github.io/SweetCrush/" },
+      { name: "Galatine Pop!", desc: "Dejás caer gelatinas cutes, cuando dos iguales se tocan, se fusionan en uno más grande y te dan puntos. Pierdes si rebalsan el borde.", logo: "👝", url: "https://maximolpz.github.io/GalatinePop/" },
+      { name: "Neon Dash", desc: "Atravesá, encadená y encerrá.", logo: "☄️", url: "https://maximolpz.github.io/NeonDash/" },
+      { name: "UFO Invaders", desc: "No eres un humano que intenta sobrevivir a la invasión. Tu eres el invasor!!!", logo: "👽", url: "https://maximolpz.github.io/ufoInvaders/" },
+      { name: "Pixel Rock 80s", desc: "30 Hit del Rock de los 80s pero ahora con graficos PixelArt Rock and roll nene!", logo: "🤘", url: "https://maximolpz.github.io/PixelRock80/" },
+      { name: "Puerto Bruma", desc: "Tu hermana desapareció hace un año y hoy llegó su postal. Forma palabras para descubrir la verdad.", logo: "📩", url: "https://maximolpz.github.io/PuertoBruma/" },
+      { name: "Stack Blocks", desc: "Apilá tan alto como puedas.", logo: "🧱", url: "https://maximolpz.github.io/StackBlocks/" }
     ];
 
-    
-
-    
     const grid = document.getElementById('grid');
     const searchInput = document.getElementById('search');
     const empty = document.getElementById('empty');
 
     function render(filter = '') {
-      document.querySelectorAll('.card').forEach(c => c.remove());
+      grid.querySelectorAll('.card').forEach(c => c.remove()); // solo borra las tarjetas de juegos
 
       const term = filter.trim().toLowerCase();
       const filtered = apps.filter(app =>
@@ -373,13 +162,9 @@
         card.style.animationDelay = `${i * 0.05}s`;
         card.innerHTML = `
           <div class="logo">${app.logo}</div>
-          <div>
-            <h2>${app.name}</h2>
-          </div>
+          <div><h2>${app.name}</h2></div>
           <p>${app.desc}</p>
-          <a class="btn" href="${app.url}" target="_blank" rel="noopener">
-            ▶ Jugar
-          </a>
+          <a class="btn" href="${app.url}" target="_blank" rel="noopener">▶ Jugar</a>
         `;
         grid.insertBefore(card, empty);
       });
@@ -387,9 +172,84 @@
       empty.style.display = filtered.length === 0 ? 'block' : 'none';
     }
 
+    // ============================================
+    // GUÍA DE INSTALACIÓN (Android + Chrome)
+    // ============================================
+    const bar = (mark = '') => `<div class="bar"><span class="url">🔒 maximolpz.github.io</span><span class="dots ${mark}">⋮</span></div>`;
+    const game = '<div class="screen">🐸<small>Temple Frog</small></div>';
+    const icon = (emoji, label, mark = '') => `<div class="${mark}"><i>${emoji}</i>${label}</div>`;
+
+    const steps = [
+      ['Abrí el juego en Chrome', 'En tu celular, entrá a esta página con Google Chrome y tocá “Jugar” en el juego que quieras.',
+        bar() + game],
+      ['Tocá el menú ⋮', 'Son los tres puntitos, arriba a la derecha.',
+        bar('mark') + game],
+      ['Elegí “Agregar a la pantalla principal”', 'En algunos celulares aparece directamente como “Instalar app”.',
+        bar() + game + '<div class="sheet menu"><div>Nueva pestaña</div><div>Historial</div><div>Compartir…</div><div class="mark">📲 Agregar a la pantalla principal</div><div>Configuración</div></div>'],
+      ['Tocá “Instalar app” y confirmá', 'Si te da a elegir entre instalar la app o crear un acceso directo, elegí instalar.',
+        bar() + game + '<div class="sheet dialog"><div><b>Instalar app</b></div><div>🐸 Temple Frog</div><div style="text-align:right">Cancelar &nbsp; <b class="mark" style="padding:6px">Instalar</b></div></div>'],
+      ['¡Listo, a jugar!', 'El ícono queda en tu pantalla de inicio o en la lista de apps. Abrilo como cualquier otra app.',
+        '<div class="apps">' + icon('📷', 'Cámara') + icon('💬', 'Mensajes') + icon('🌐', 'Chrome') + icon('🐸', 'Temple Frog', 'mark') + '</div>']
+    ];
+
+    const guide = document.getElementById('guide');
+    guide.innerHTML = steps.map(([title, text, screen], i) => `
+      <article class="card">
+        <div class="phone" aria-hidden="true">${screen}</div>
+        <h2>${i + 1}. ${title}</h2>
+        <p>${text}</p>
+      </article>`).join('') +
+      '<p class="note">Las imágenes son ilustrativas: los textos pueden variar según tu celular y tu versión de Chrome.</p>';
+
+    const toggle = document.getElementById('toggle');
+    let isGuide = false;
+
+    // ============================================
+    // GUÍA: BORRAR CACHÉ (cuando se actualiza un juego)
+    // ============================================
+    const check = (on, label, mark = '') => `<div class="${mark}">${on ? '☑' : '☐'} ${label}</div>`;
+    const clearSheet = (markRange, markChecks, markBtn) => `<div class="sheet dialog">
+      <div><b>Eliminar datos de navegación</b></div>
+      <div class="${markRange}">Desde siempre ▾</div>
+      ${check(false, 'Historial')}
+      ${check(false, 'Cookies y datos de sitios', markChecks)}
+      ${check(true, 'Imágenes y archivos en caché', markChecks)}
+      <div style="text-align:right"><b class="${markBtn}" style="padding:4px">Eliminar datos</b></div></div>`;
+
+    const cacheSteps = [
+      ['Abrí el menú de Chrome', 'Tocá los tres puntitos ⋮ y elegí “Eliminar datos de navegación”.',
+        bar('mark') + '<div class="sheet menu"><div>Nueva pestaña</div><div>Historial</div><div class="mark">🗑️ Eliminar datos de navegación</div><div>Configuración</div></div>'],
+      ['Elegí “Desde siempre”', 'Es el intervalo de tiempo. Si no lo ves, buscá “Más opciones”.',
+        bar() + clearSheet('mark', '', '')],
+      ['Marcá solo la caché', 'Dejá marcado “Imágenes y archivos en caché”. Desmarcá “Cookies y datos de sitios” para no perder tus partidas guardadas.',
+        bar() + clearSheet('', 'mark', '')],
+      ['Eliminá y volvé a abrir el juego', 'Tocá “Eliminar datos”. Después cerrá el juego por completo y abrilo de nuevo, con internet.',
+        bar() + clearSheet('', '', 'mark')]
+    ];
+
+    const note = guide.querySelector('.note');
+    note.insertAdjacentHTML('beforebegin',
+      '<div class="note"><h2>🧹 ¿No ves la última versión? Borrá la caché</h2><p>Cuando actualizo un juego, tu navegador puede seguir mostrando la versión anterior.</p></div>' +
+      cacheSteps.map(([title, text, screen], i) => `
+        <article class="card">
+          <div class="phone" aria-hidden="true">${screen}</div>
+          <h2>${i + 1}. ${title}</h2>
+          <p>${text}</p>
+        </article>`).join(''));
+
+    function showView() {
+      document.getElementById('home').hidden = isGuide;
+      searchInput.hidden = isGuide;
+      guide.hidden = !isGuide;
+      toggle.textContent = isGuide ? '← Volver a los juegos' : '📲 Guía';
+      document.getElementById('subtitle').textContent = isGuide ? 'Cómo instalar los juegos en Android' : 'Explora todos mis juegos publicados';
+    }
+
+    toggle.addEventListener('click', () => { isGuide = !isGuide; showView(); });
     searchInput.addEventListener('input', e => render(e.target.value));
 
     render();
+    showView();
   </script>
 </body>
 </html>
